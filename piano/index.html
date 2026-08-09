@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07161a" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Arpeggio Quest" />
+<title>Arpeggio Quest</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+<header>
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="27" stroke="#d8b66a" stroke-width="2" opacity=".8"/>
+        <path d="M18 39h28M20 25h24" stroke="#f0d89a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M23 25v14M32 25v14M41 25v14" stroke="#f0d89a" stroke-width="2"/>
+        <path d="M27 25v8M36 25v8" stroke="#8e3c52" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="eyebrow">Late-night jazz practice</div>
+      <h1>Arpeggio Quest</h1>
+      <p>Domina los 7 acordes diatónicos de cada tonalidad, gana XP y conquista toda la rueda de quintas.</p>
+    </div>
+  </div>
+</header>
+<section class="card">
+  <h2>Tu progreso</h2>
+  <div class="gamebar">
+    <div class="levelbox"><strong id="level">1</strong><span>Nivel</span></div>
+    <div class="xpbox"><strong id="xp">0</strong><span>XP total</span></div>
+    <div class="xp-track"><div id="xpBar"></div></div>
+  </div>
+  <div class="achievement-row" id="achievementRow"></div>
+</section>
+<section class="card">
+  <h2>1. Tonalidad</h2>
+  <div class="key-layout">
+    <div class="circle-wrap">
+      <div class="circle" id="fifthsCircle">
+        <div class="circle-center"><strong id="centerKey">C</strong><span>Mayor</span></div>
+      </div>
+    </div>
+    <div class="staff-wrap">
+      <div class="staff-title" id="staffTitle">C mayor</div>
+      <div class="small">Armadura</div>
+      <svg id="staffSvg" viewBox="0 0 520 180"></svg>
+      <div class="small" id="signatureText" style="margin-top:8px"></div>
+    </div>
+  </div>
+  <div class="degree-grid" id="degreeGrid"></div>
+  <div class="summary">
+    <div class="stat"><strong id="doneCount">0</strong><span>Sesiones completas</span></div>
+    <div class="stat"><strong id="degreeCount">0/7</strong><span>Grados dominados</span></div>
+    <div class="stat"><strong id="percent">0%</strong><span>Progreso tonalidad</span></div>
+    <div class="stat"><strong id="keyXP">0</strong><span>XP en tonalidad</span></div>
+  </div>
+</section>
+<section class="card">
+  <h2>2. Sesión activa</h2>
+  <div class="now">
+    <div>
+      <div class="session-title" id="sessionTitle">Selecciona una casilla</div>
+      <div class="small" id="sessionMeta">Cada sesión dura 10 minutos.</div>
+    </div>
+    <div class="timer" id="timer">10:00</div>
+  </div>
+  <div class="progressbar"><div id="timerProgress"></div></div>
+  <div class="metro">
+    <div class="pulse" id="pulse"></div>
+    <div>
+      <strong id="metroLabel">Metrónomo detenido</strong>
+      <div class="small">Acento en el primer pulso de cada 4.</div>
+    </div>
+  </div>
+  <div class="controls">
+    <button class="primary" id="startBtn" disabled>▶ Iniciar</button>
+    <button class="secondary" id="pauseBtn" disabled>⏸ Pausar</button>
+    <button class="secondary" id="resetBtn" disabled>↺ Reiniciar</button>
+    <button class="success" id="doneBtn" disabled>✓ Marcar</button>
+  </div>
+</section>
+<section class="card">
+  <h2>3. Tracker de arpegios — 7 grados</h2>
+  <div class="table-wrap desktop-tracker">
+    <table>
+      <thead id="trackerHead"></thead>
+      <tbody id="trackerBody"></tbody>
+    </table>
+  </div>
+  <div class="mobile-tracker" id="mobileTracker"></div>
+  <div class="save-note">Cada casilla completada da 10 XP. Dominar un grado completo da +50 XP. Completar una tonalidad da +200 XP.</div>
+  <div class="install-hint">Tu progreso queda guardado en este dispositivo. Cuando esta versión esté publicada por HTTPS, puedes instalarla desde el navegador y abrirla como una app.</div>
+</section>
+<section class="card" id="jamLab">
+  <h2>4. Jam Lab — progresiones libres</h2>
+  <div class="jam-shell">
+    <div class="jam-list" id="jamList"></div>
+    <div class="jam-stage">
+      <div class="jam-kicker">Free practice</div>
+      <div class="jam-title" id="jamTitle">II–V–I mayor</div>
+      <div class="jam-instruction" id="jamInstruction">Toca la progresión sin límite de tiempo. Primero usa posiciones cómodas; después intenta conectar las voces con el menor movimiento posible.</div>
+      <div class="jam-progression" id="jamProgression"></div>
+      <div class="jam-controls">
+        <select id="jamTempo" aria-label="Tempo del backing track">
+          <option value="80">80 BPM · relaxed</option>
+          <option value="100">100 BPM · medium</option>
+          <option value="120" selected>120 BPM · swing</option>
+          <option value="140">140 BPM · up-tempo</option>
+          <option value="160">160 BPM · fast</option>
+        </select>
+        <button class="jam-play" id="jamPlayBtn">▶ Swing drums</button>
+        <button class="jam-stop" id="jamStopBtn">■ Parar</button>
+      </div>
+      <div class="jam-status"><span class="jam-led" id="jamLed"></span><span id="jamStatus">Backing track detenido</span></div>
+      <div class="leadsheet">
+        <svg id="jamStaff" viewBox="0 0 760 250" role="img" aria-label="Partitura de la progresión seleccionada"></svg>
+      </div>
+      <div class="jam-note">La partitura funciona como un mini lead sheet: los símbolos de acorde van sobre cada compás y la nota escrita abajo marca la raíz del acorde como referencia visual.</div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="app.js"></script>
+<script src="swing.js"></script>
+</body>
+</html>
